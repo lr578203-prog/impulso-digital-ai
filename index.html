@@ -373,14 +373,14 @@ function checkoutUrl(){
   return u.toString();
 }
 const HREF = checkoutUrl();
-// Clique no botão de compra = AddToCart (uma vez por visita; o InitiateCheckout é enviado pela Hotmart)
+// Clique no botão de compra = evento personalizado BuyButtonClick (só o clique; uma vez por visita). InitiateCheckout e Purchase vêm da Hotmart.
 let atcSent = false;
 document.querySelectorAll('a.buy').forEach(a=>{
   a.href = HREF;
   a.addEventListener('click',()=>{
     if(atcSent || typeof fbq!=='function') return;
     atcSent = true;
-    fbq('track','AddToCart',{content_name:'Impulso Digital AI',content_ids:['impulso-digital-ai'],content_type:'product',value:19.90,currency:'BRL'});
+    fbq('trackCustom','BuyButtonClick',{content_name:'Impulso Digital AI',content_ids:['impulso-digital-ai']});
   });
 });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
